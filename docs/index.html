@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuchin's Base</title>
+  <link href="assets/fonts/fonts.css" rel="stylesheet">
+  <link href="editor.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-lime: #d9ff61;
+      --bg-lime-about: #e2ff76;
+      --bg-coral: #ff917e;
+      --bg-violet: #917cff;
+      --bg-orange: #ff9151;
+      --bg-sky: #76baff;
+      --bg-black: #000000;
+      --ink: #000000;
+      --ink-inverse: #ffffff;
+      --rule: rgba(0, 0, 0, 0.08);
+      --rule-hero: #555555;
+      --margin-x: 38px;
+      --measure: 1364px;
+      --font-sans: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --font-hand: "Comic Neue", "Kaiti SC", KaiTi, "Noto Serif CJK SC", cursive;
+      --font-mono: "Roboto Mono", monospace;
+      --font-display: "Archivo Black", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-black);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--bg-lime);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .band {
+      width: 100%;
+      min-height: 770px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inner {
+      width: 100%;
+      max-width: calc(var(--measure) + var(--margin-x) * 2);
+      margin: 0 auto;
+      padding-left: var(--margin-x);
+      padding-right: var(--margin-x);
+      position: relative;
+    }
+
+    /* Animated underline for links */
+    .u-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+    }
+
+    .u-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease-out;
+    }
+
+    .u-link:hover::after,
+    .u-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Doodles base */
+    .doodle {
+      position: absolute;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .doodle path,
+    .doodle circle,
+    .doodle polygon,
+    .doodle ellipse {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .doodle .doodle-dot {
+      fill: var(--ink);
+      stroke: none;
+    }
+
+    /* ================= HERO ================= */
+    .band-hero {
+      background: var(--bg-lime);
+      padding-bottom: 84px;
+    }
+
+    .hero-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 0;
+      font-size: 14px;
+      line-height: 17px;
+      font-weight: 300;
+    }
+
+    .hero-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-bio-wrap {
+      position: relative;
+      margin-top: 58px;
+    }
+
+    .doodle-hero-curl {
+      left: 220px;
+      top: -66px;
+      width: 180px;
+      height: 95px;
+    }
+
+    .hero-bio {
+      font-size: 24px;
+      line-height: 36px;
+      font-weight: 300;
+      letter-spacing: -0.6px;
+      max-width: 980px;
+    }
+
+    .hand-inline {
+      font-family: var(--font-hand);
+      font-weight: 400;
+      font-size: 24px;
+      letter-spacing: -0.6px;
+    }
+
+    .hero-title-wrap {
+      position: relative;
+      margin-top: 40px;
+    }
+
+    .hero-title-mask {
+      overflow: hidden;
+      padding-bottom: 10px;
+      margin-bottom: -10px;
+    }
+
+    .hero-title {
+      font-size: clamp(62px, 12.78vw, 184px);
+      line-height: 0.902;
+      font-weight: 300;
+      letter-spacing: clamp(-3px, -0.76vw, -11px);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease-out;
+    }
+
+    .hero-title.is-revealed {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .doodle-hero-eight {
+      left: -18px;
+      top: -22px;
+      width: 60px;
+      height: 155px;
+    }
+
+    .doodle-hero-ee {
+      left: 60%;
+      top: -34px;
+      width: 100px;
+      height: 60px;
+    }
+
+    .doodle-hero-arrow {
+      right: 10%;
+      top: 102%;
+      width: 120px;
+      height: 230px;
+    }
+
+    .hero-desc-wrap {
+      position: relative;
+      margin-top: 60px;
+      padding-top: 38px;
+      padding-bottom: 82px;
+      border-bottom: 1px solid var(--rule-hero);
+    }
+
+    .doodle-hero-flower {
+      left: -35px;
+      top: -12px;
+      width: 50px;
+      height: 47px;
+    }
+
+    .hero-desc {
+      font-size: 24px;
+      line-height: 36px;
+      font-weight: 300;
+      letter-spacing: -0.6px;
+    }
+
+    .hero-cta-wrap {
+      margin-top: 76px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .subscribe-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 274px;
+      height: 43px;
+      border-radius: 30px;
+      background: var(--bg-black);
+      color: var(--bg-lime);
+      font-size: 18px;
+      line-height: 21.6px;
+      font-weight: 300;
+      border: none;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: transform 180ms ease-out, opacity 300ms ease-out;
+    }
+
+    .subscribe-btn.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .subscribe-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .subscribe-btn:active {
+      transform: scale(0.97);
+      transition-duration: 120ms;
+    }
+
+    /* ================= ARCHIVE BANDS ================= */
+    .band-coral { background: var(--bg-coral); }
+    .band-violet { background: var(--bg-violet); }
+    .band-orange { background: var(--bg-orange); }
+    .band-sky { background: var(--bg-sky); }
+
+    .archive-band {
+      padding-bottom: 72px;
+    }
+
+    .archive-header {
+      position: relative;
+      min-height: 254px;
+      padding-top: 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 18px;
+    }
+
+    .archive-title-row {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 18px;
+      padding-left: 72px;
+      padding-right: 90px;
+    }
+
+    .archive-title {
+      font-size: 82px;
+      line-height: 89px;
+      font-weight: 300;
+      letter-spacing: -3px;
+      position: relative;
+    }
+
+    .archive-aside {
+      font-family: var(--font-hand);
+      font-weight: 400;
+      font-size: 42px;
+      line-height: 63px;
+      letter-spacing: -1.5px;
+      position: relative;
+    }
+
+    .archive-controls {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 17px;
+      font-weight: 300;
+    }
+
+    /* Archive Doodles */
+    .doodle-tulip-left {
+      left: 12px;
+      top: 42px;
+      width: 52px;
+      height: 64px;
+    }
+
+    .doodle-cloud-right {
+      right: 8px;
+      top: 50px;
+      width: 78px;
+      height: 52px;
+    }
+
+    .doodle-over-aside {
+      left: 18px;
+      top: -42px;
+      width: 110px;
+      height: 46px;
+    }
+
+    .doodle-zigzag-left {
+      left: 12px;
+      top: 46px;
+      width: 56px;
+      height: 56px;
+    }
+
+    .doodle-curl-right {
+      right: 10px;
+      top: 48px;
+      width: 68px;
+      height: 60px;
+    }
+
+    .doodle-oval-title {
+      left: -14px;
+      top: -8px;
+      width: 470px;
+      height: 106px;
+    }
+
+    .doodle-hex-left {
+      left: 8px;
+      top: 38px;
+      width: 58px;
+      height: 82px;
+    }
+
+    .doodle-tulip-right {
+      right: 10px;
+      top: 46px;
+      width: 52px;
+      height: 64px;
+    }
+
+    .doodle-circles-right {
+      right: 10px;
+      top: 46px;
+      width: 68px;
+      height: 60px;
+    }
+
+    /* Ledger */
+    .ledger {
+      width: 100%;
+    }
+
+    .ledger-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 194px minmax(0, 1fr) 310px;
+      align-items: center;
+      min-height: 69px;
+      padding: 12px 0;
+      cursor: pointer;
+    }
+
+    /* Animated top rule */
+    .ledger-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--rule);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ledger-row.is-ruled::before {
+      transform: scaleX(1);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Hover full-strength black rule */
+    .ledger-row::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 200ms ease-out;
+      z-index: 2;
+    }
+
+    .ledger-row:hover::after,
+    .ledger-row:focus-within::after {
+      transform: scaleX(1);
+    }
+
+    .ledger-date {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 21.6px;
+      letter-spacing: -0.8px;
+    }
+
+    .ledger-title {
+      font-size: 18px;
+      line-height: 21.6px;
+      font-weight: 300;
+      letter-spacing: -0.6px;
+      padding-right: 16px;
+    }
+
+    .ledger-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--ink);
+      padding: 3px 8px;
+      font-size: 11px;
+      line-height: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ================= MUSING ================= */
+    .band-musing {
+      background: var(--bg-lime);
+      padding-bottom: 64px;
+    }
+
+    .musing-header {
+      min-height: 240px;
+      padding-top: 58px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 20px;
+    }
+
+    .musing-body {
+      min-height: 598px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 48px 0;
+      display: grid;
+      grid-template-columns: 57.3% 42.7%;
+      align-items: start;
+    }
+
+    .musing-essay {
+      position: relative;
+      font-size: 25px;
+      line-height: 37.5px;
+      font-weight: 300;
+      letter-spacing: -0.6px;
+      padding-right: 40px;
+    }
+
+    .musing-essay p {
+      text-indent: 40px;
+    }
+
+    .musing-essay p + p {
+      margin-top: 28px;
+    }
+
+    .musing-date {
+      font-family: var(--font-hand);
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 37.5px;
+      text-align: right;
+      margin-top: -37.5px;
+      padding-right: 0;
+    }
+
+    .musing-art {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .cutout-robot {
+      height: 480px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      transform: scale(1.04);
+      opacity: 0.92;
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease-out;
+    }
+
+    .cutout-robot.is-settled {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .cutout-robot.is-settled:hover {
+      transform: scale(1.02) rotate(-2deg);
+      transition-duration: 250ms;
+    }
+
+    /* ================= ABOUT ================= */
+    .band-about {
+      background: var(--bg-lime-about);
+      min-height: 770px;
+      padding-top: 112px;
+      padding-bottom: 84px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 56.5% 43.5%;
+      align-items: start;
+      min-height: 658px;
+    }
+
+    .about-art {
+      padding-left: 60px;
+    }
+
+    .cutout-portrait {
+      height: 480px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      transform: rotate(3deg);
+      transition: transform 250ms ease-out;
+    }
+
+    .cutout-portrait:hover {
+      transform: rotate(5deg) scale(1.02);
+    }
+
+    .about-content {
+      position: relative;
+      padding-top: 130px;
+    }
+
+    .doodle-about-curl {
+      right: 65px;
+      top: 25px;
+      width: 170px;
+      height: 90px;
+    }
+
+    .about-text {
+      font-size: 24px;
+      line-height: 36px;
+      font-weight: 300;
+      letter-spacing: -0.6px;
+    }
+
+    .about-text p {
+      text-indent: 40px;
+    }
+
+    .about-text p + p {
+      margin-top: 28px;
+    }
+
+    .about-connect {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      margin-top: 28px;
+      font-size: 24px;
+      line-height: 36px;
+      font-weight: 300;
+      letter-spacing: -0.6px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    /* ================= FOOTER ================= */
+    .band-footer {
+      background: var(--bg-black);
+      color: var(--ink-inverse);
+      min-height: 778px;
+      padding-top: 112px;
+      padding-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .footer-links-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      row-gap: 22px;
+      column-gap: 36px;
+      font-size: 18px;
+      line-height: 21.6px;
+      font-weight: 300;
+    }
+
+    .footer-links-grid + .footer-links-grid {
+      margin-top: 22px;
+    }
+
+    .footer-social-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .footer-copy {
+      margin-top: 24px;
+      font-size: 14px;
+      line-height: 17px;
+      font-weight: 300;
+    }
+
+    .footer-wordmark-wrap {
+      margin-top: 112px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .footer-wordmark-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform: translateY(100%);
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .footer-wordmark-svg.is-revealed {
+      transform: translateY(0);
+    }
+
+    .footer-wordmark-text {
+      font-family: var(--font-display);
+      font-weight: 400;
+      fill: var(--ink-inverse);
+      letter-spacing: -0.025em;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1100px) {
+      .archive-title {
+        font-size: 64px;
+        line-height: 72px;
+      }
+      .archive-aside {
+        font-size: 32px;
+        line-height: 48px;
+      }
+      .doodle-oval-title {
+        width: 360px;
+        height: 86px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --margin-x: 20px;
+      }
+
+      .band {
+        min-height: 560px;
+      }
+
+      .hero-bio {
+        font-size: 17px;
+        line-height: 26px;
+      }
+
+      .hand-inline {
+        font-size: 17px;
+      }
+
+      .hero-title {
+        font-size: clamp(42px, 14.8vw, 62px);
+        letter-spacing: -3px;
+      }
+
+      .doodle-hero-curl {
+        left: 90px;
+        top: -36px;
+        width: 90px;
+        height: 48px;
+      }
+
+      .doodle-hero-eight {
+        left: -6px;
+        top: -10px;
+        width: 30px;
+        height: 78px;
+      }
+
+      .doodle-hero-ee {
+        left: 58%;
+        top: -18px;
+        width: 50px;
+        height: 30px;
+      }
+
+      .doodle-hero-arrow {
+        right: 4%;
+        width: 64px;
+        height: 120px;
+      }
+
+      .doodle-hero-flower {
+        left: -6px;
+        top: -6px;
+        width: 28px;
+        height: 26px;
+      }
+
+      .hero-desc {
+        font-size: 17px;
+        line-height: 26px;
+      }
+
+      .archive-header {
+        min-height: 180px;
+        padding-top: 40px;
+      }
+
+      .archive-title-row {
+        padding-left: 0;
+        padding-right: 0;
+        gap: 8px;
+      }
+
+      .archive-title {
+        font-size: 43px;
+        line-height: 48px;
+        letter-spacing: -1.5px;
+      }
+
+      .archive-aside {
+        font-size: 23px;
+        line-height: 32px;
+        letter-spacing: -0.8px;
+      }
+
+      .archive-controls {
+        font-size: 12px;
+      }
+
+      .doodle-tulip-left,
+      .doodle-cloud-right,
+      .doodle-zigzag-left,
+      .doodle-curl-right,
+      .doodle-hex-left,
+      .doodle-tulip-right,
+      .doodle-circles-right,
+      .doodle-oval-title,
+      .doodle-over-aside {
+        display: none;
+      }
+
+      .ledger-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 14px 0;
+      }
+
+      .ledger-title {
+        order: 1;
+        font-size: 15px;
+        line-height: 20px;
+        padding-right: 0;
+      }
+
+      .ledger-date {
+        order: 2;
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      .ledger-tags {
+        order: 3;
+        justify-content: flex-start;
+        margin-top: 4px;
+      }
+
+      .musing-header {
+        min-height: 160px;
+        padding-top: 40px;
+      }
+
+      .musing-body {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .musing-essay {
+        font-size: 18px;
+        line-height: 28px;
+        padding-right: 0;
+      }
+
+      .musing-date {
+        margin-top: 12px;
+        font-size: 24px;
+      }
+
+      .cutout-robot,
+      .cutout-portrait {
+        height: 340px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-art {
+        order: 2;
+        padding-left: 0;
+        display: flex;
+        justify-content: center;
+      }
+
+      .about-content {
+        order: 1;
+        padding-top: 24px;
+      }
+
+      .about-text,
+      .about-connect {
+        font-size: 18px;
+        line-height: 28px;
+      }
+
+      .doodle-about-curl {
+        right: 10px;
+        top: -28px;
+        width: 90px;
+        height: 48px;
+      }
+
+      .footer-links-grid {
+        grid-template-columns: 1fr;
+        row-gap: 16px;
+      }
+
+      .footer-wordmark-wrap {
+        margin-top: 64px;
+      }
+    }
+
+    /* ================= REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-title,
+      .subscribe-btn,
+      .ledger-row::before,
+      .cutout-robot,
+      .footer-wordmark-svg {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+
+      .cutout-portrait {
+        transform: rotate(3deg) !important;
+        transition: none !important;
+      }
+
+      .u-link::after,
+      .ledger-row::after {
+        transform: scaleX(1);
+        opacity: 0;
+        transition: opacity 150ms ease !important;
+      }
+
+      .u-link:hover::after,
+      .u-link:focus-visible::after,
+      .ledger-row:hover::after,
+      .ledger-row:focus-within::after {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO BAND -->
+  <header class="band band-hero" id="home">
+    <div class="inner">
+      <nav class="hero-nav" aria-label="主导航">
+        <a href="#home" class="u-link">首页</a>
+        <div class="hero-nav-right">
+          <a href="#course-contents" class="u-link">最近更新</a>
+          <a href="#musing" class="u-link" data-section-link="musing"></a>
+          <a href="?edit=1" class="u-link" data-start-edit hidden>编辑首页</a>
+        </div>
+      </nav>
+
+      <div class="hero-bio-wrap">
+        <svg class="doodle doodle-hero-curl" data-draw="load-0" viewBox="0 0 180 95" aria-hidden="true">
+          <path d="M12 78 C24 22, 68 12, 76 46 C82 72, 46 76, 48 48 C50 18, 108 14, 122 44 C132 66, 98 76, 104 48 C110 24, 152 20, 168 58"/>
+        </svg>
+        <p class="hero-bio">
+          你好，我是 Fuchin，一个<span class="hand-inline">有点耐心</span>的计算机专业学生。<br>
+          我在探索 AI 基础设施、<span class="hand-inline">嵌入式系统</span>，还有其他感兴趣的领域。
+        </p>
+      </div>
+
+      <div class="hero-title-wrap">
+        <svg class="doodle doodle-hero-eight" data-draw="load-1" viewBox="0 0 60 155" aria-hidden="true">
+          <path d="M34 14 C10 14, 8 56, 30 74 C52 92, 50 140, 26 142 C6 144, 8 96, 30 76 C50 58, 54 14, 34 14 Z"/>
+        </svg>
+
+        <svg class="doodle doodle-hero-ee" data-draw="load-2" viewBox="0 0 100 60" aria-hidden="true">
+          <path d="M8 46 C22 42, 40 24, 34 14 C28 6, 14 22, 22 38 C30 52, 54 42, 66 24 C74 12, 62 6, 56 18 C50 32, 66 48, 92 34"/>
+        </svg>
+
+        <div class="hero-title-mask">
+          <h1 class="hero-title" id="heroTitle"></h1>
+        </div>
+
+        <svg class="doodle doodle-hero-arrow" data-draw="load-3" viewBox="0 0 120 230" aria-hidden="true">
+          <path d="M98 10 C114 58, 92 104, 58 98 C30 92, 34 58, 62 64 C94 70, 88 156, 44 214"/>
+          <path d="M34 196 L43 216 L62 204"/>
+        </svg>
+      </div>
+
+      <div class="hero-desc-wrap">
+        <svg class="doodle doodle-hero-flower" data-draw="load-0" viewBox="0 0 50 47" aria-hidden="true">
+          <path d="M25 23 C18 6, 32 6, 25 23 C42 16, 42 30, 25 23 C32 40, 18 40, 25 23 C8 30, 8 16, 25 23"/>
+          <circle class="doodle-dot" cx="25" cy="23" r="2.6"/>
+        </svg>
+        <p class="hero-desc"><span data-hero-lead></span><br><span data-hero-subtitle></span></p>
+      </div>
+
+      <div class="hero-cta-wrap">
+        <a href="#footer" class="subscribe-btn" id="subscribeBtn">订阅</a>
+      </div>
+    </div>
+  </header>
+
+  <noscript><p class="page-load-error">请启用 JavaScript 以显示首页。</p></noscript>
+  <main id="home-sections">
+    <!-- COURSE CONTENTS -->
+    <section class="band band-coral archive-band" id="course-contents" data-scroll-band>
+      <div class="inner">
+        <div class="archive-header">
+          <svg class="doodle doodle-tulip-left" data-draw="scroll" viewBox="0 0 52 64" aria-hidden="true">
+            <path d="M26 58 L26 32"/>
+            <path d="M26 36 C12 34, 8 18, 14 8 C19 14, 23 18, 26 22 C29 18, 33 14, 38 8 C44 18, 40 34, 26 36 Z"/>
+            <path d="M26 22 C24 14, 25 8, 26 6 C27 8, 28 14, 26 22"/>
+          </svg>
+
+          <svg class="doodle doodle-cloud-right" data-draw="scroll" viewBox="0 0 78 52" aria-hidden="true">
+            <path d="M20 40 C10 40, 6 30, 14 24 C12 14, 24 8, 34 14 C40 6, 56 8, 58 18 C68 18, 72 30, 62 38 C56 42, 28 42, 20 40 Z"/>
+          </svg>
+
+          <div class="archive-title-row">
+            <h2 class="archive-title"><span data-section-title></span></h2>
+            <span class="archive-aside"><span data-section-subtitle></span>
+              <svg class="doodle doodle-over-aside" data-draw="scroll" viewBox="0 0 110 46" aria-hidden="true">
+                <path d="M8 34 C28 10, 64 8, 86 24 C92 28, 84 36, 76 30 C70 24, 82 14, 100 22"/>
+                <path d="M92 14 L102 22 L90 28"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="archive-controls">
+            <a href="#course-contents" class="u-link">最近更新</a>
+            <a href="#course-contents" class="u-link">查看全部</a>
+          </div>
+        </div>
+
+        <div class="ledger" role="list"></div>
+      </div>
+    </section>
+
+    <!-- LARGE MODEL EXPLORATION -->
+    <section class="band band-violet archive-band" id="large-model" data-scroll-band>
+      <div class="inner">
+        <div class="archive-header">
+          <svg class="doodle doodle-zigzag-left" data-draw="scroll" viewBox="0 0 56 56" aria-hidden="true">
+            <path d="M8 46 L22 28 L16 24 L34 12 L28 32 L46 14"/>
+            <path d="M36 12 L48 12 L46 24"/>
+          </svg>
+
+          <svg class="doodle doodle-curl-right" data-draw="scroll" viewBox="0 0 68 60" aria-hidden="true">
+            <path d="M10 48 C18 14, 52 10, 52 30 C52 46, 28 46, 30 30 C32 18, 52 18, 60 36"/>
+          </svg>
+
+          <div class="archive-title-row">
+            <h2 class="archive-title"><span data-section-title></span>
+              <svg class="doodle doodle-oval-title" data-draw="scroll" viewBox="0 0 470 106" aria-hidden="true">
+                <path d="M28 60 C12 22, 130 6, 250 10 C380 14, 462 32, 454 62 C446 92, 330 98, 210 96 C90 94, 16 80, 22 48 C26 28, 120 14, 240 16"/>
+              </svg>
+            </h2>
+          </div>
+
+          <div class="archive-controls">
+            <a href="#large-model" class="u-link">最近更新</a>
+            <a href="#large-model" class="u-link">查看全部</a>
+          </div>
+        </div>
+
+        <div class="ledger" role="list"></div>
+      </div>
+    </section>
+
+    <!-- AI INFRASTRUCTURE -->
+    <section class="band band-orange archive-band" id="ai-infrastructure" data-scroll-band>
+      <div class="inner">
+        <div class="archive-header">
+          <svg class="doodle doodle-hex-left" data-draw="scroll-stagger" viewBox="0 0 58 82" aria-hidden="true">
+            <polygon points="18,52 28,46 38,52 38,64 28,70 18,64"/>
+            <polygon points="28,32 38,26 48,32 48,44 38,50 28,44"/>
+            <polygon points="14,14 24,8 34,14 34,26 24,32 14,26"/>
+          </svg>
+
+          <svg class="doodle doodle-tulip-right" data-draw="scroll" viewBox="0 0 52 64" aria-hidden="true">
+            <path d="M26 58 L26 32"/>
+            <path d="M26 36 C12 34, 8 18, 14 8 C19 14, 23 18, 26 22 C29 18, 33 14, 38 8 C44 18, 40 34, 26 36 Z"/>
+          </svg>
+
+          <div class="archive-title-row">
+            <h2 class="archive-title"><span data-section-title></span>
+              <svg class="doodle doodle-over-aside" style="left: 190px; top: -38px;" data-draw="scroll" viewBox="0 0 110 46" aria-hidden="true">
+                <path d="M8 34 C28 10, 64 8, 86 24 C92 28, 84 36, 76 30 C70 24, 82 14, 100 22"/>
+                <path d="M92 14 L102 22 L90 28"/>
+              </svg>
+            </h2>
+          </div>
+
+          <div class="archive-controls">
+            <a href="#ai-infrastructure" class="u-link">最近更新</a>
+            <a href="#ai-infrastructure" class="u-link">查看全部</a>
+          </div>
+        </div>
+
+        <div class="ledger" role="list"></div>
+      </div>
+    </section>
+
+    <!-- EMBEDDED & CHIP -->
+    <section class="band band-sky archive-band" id="embedded-chip" data-scroll-band>
+      <div class="inner">
+        <div class="archive-header">
+          <svg class="doodle doodle-zigzag-left" data-draw="scroll" viewBox="0 0 56 56" aria-hidden="true">
+            <path d="M8 46 L22 28 L16 24 L34 12 L28 32 L46 14"/>
+            <path d="M36 12 L48 12 L46 24"/>
+          </svg>
+
+          <svg class="doodle doodle-circles-right" data-draw="scroll" viewBox="0 0 68 60" aria-hidden="true">
+            <circle cx="24" cy="30" r="14"/>
+            <circle cx="42" cy="24" r="14"/>
+            <circle cx="38" cy="40" r="13"/>
+          </svg>
+
+          <div class="archive-title-row">
+            <h2 class="archive-title"><span data-section-title></span>
+              <svg class="doodle doodle-over-aside" style="left: 40px; top: -38px;" data-draw="scroll" viewBox="0 0 110 46" aria-hidden="true">
+                <path d="M8 34 C28 10, 64 8, 86 24 C92 28, 84 36, 76 30 C70 24, 82 14, 100 22"/>
+                <path d="M92 14 L102 22 L90 28"/>
+              </svg>
+            </h2>
+          </div>
+
+          <div class="archive-controls">
+            <a href="#embedded-chip" class="u-link">最近更新</a>
+            <a href="#embedded-chip" class="u-link">查看全部</a>
+          </div>
+        </div>
+
+        <div class="ledger" role="list"></div>
+      </div>
+    </section>
+
+    <!-- MUSING -->
+    <section class="band band-musing" id="musing" data-scroll-band>
+      <div class="inner">
+        <div class="musing-header">
+          <h2 class="archive-title"><span data-section-title></span></h2>
+          <span class="archive-aside"><span data-section-subtitle></span></span>
+        </div>
+
+        <div class="musing-body">
+          <article class="musing-essay">
+            <div class="musing-date">24.10</div>
+          </article>
+
+          <div class="musing-art">
+            <img
+              class="cutout-robot"
+              id="robotCutout"
+              src="assets/robot.webp"
+              alt="纸雕风格的机器人，有一双朝右看的亮绿色眼睛。"
+              data-img="0"
+              width="400"
+              height="480"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section class="band band-about" id="about" data-scroll-band>
+      <div class="inner">
+        <div class="about-grid">
+          <div class="about-art">
+            <img
+              class="cutout-portrait"
+              src="assets/portrait.webp"
+              alt="剪纸风格的短发青年戴着黑框眼镜，一手比出胜利手势，一手捧着珊瑚色纸花。"
+              data-img="1"
+              width="400"
+              height="480"
+            >
+          </div>
+
+          <div class="about-content">
+            <svg class="doodle doodle-about-curl" data-draw="scroll" viewBox="0 0 170 90" aria-hidden="true">
+              <path d="M10 74 C22 20, 64 12, 72 44 C78 68, 44 72, 46 46 C48 18, 102 14, 116 42 C126 62, 94 72, 100 46 C106 24, 146 20, 160 54"/>
+            </svg>
+
+            <div class="about-text">
+            </div>
+            <a href="#footer" class="about-connect u-link">联系我</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="band band-footer" id="footer" data-scroll-band>
+    <div class="inner">
+      <div class="footer-links-grid">
+        <a href="#home" class="u-link">首页</a>
+        <a href="#musing" class="u-link" data-section-link="musing"></a>
+        <a href="#about" class="u-link" data-section-link="about"></a>
+        <a href="#course-contents" class="u-link" data-section-link="course-contents"></a>
+        <a href="#about" class="u-link">简历</a>
+        <a href="#ai-infrastructure" class="u-link" data-section-link="ai-infrastructure"></a>
+        <a href="#footer" class="u-link">联系</a>
+        <a href="#embedded-chip" class="u-link" data-section-link="embedded-chip"></a>
+      </div>
+
+      <div class="footer-links-grid">
+        <div class="footer-social-col">
+          <a href="#footer" class="u-link">GitHub</a>
+          <a href="#footer" class="u-link">Twitter</a>
+          <a href="#footer" class="u-link">LinkedIn</a>
+        </div>
+        <div></div>
+      </div>
+
+      <p class="footer-copy">© 2024 Fuchin's Base。保留所有权利。</p>
+    </div>
+
+    <div class="inner">
+      <div class="footer-wordmark-wrap">
+        <svg class="footer-wordmark-svg" id="footerWordmark" viewBox="0 0 1364 190" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Fuchin's Base">
+          <text class="footer-wordmark-text" x="0" y="182" font-size="188" textLength="1364" lengthAdjust="spacingAndGlyphs">Fuchin's Base</text>
+        </svg>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="site.mjs"></script>
+</body>
+</html>

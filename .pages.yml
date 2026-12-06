@@ -1,0 +1,38 @@
+content:
+  - name: homepage
+    label: 首页
+    type: file
+    path: docs/content/homepage.json
+    format: json
+    operations: false
+    fields:
+      - name: hero
+        label: 首屏
+        type: object
+        required: true
+        fields:
+          - { name: title, label: 大标题, type: string, required: true }
+          - { name: subtitleLead, label: 副标题第一行, type: string, required: true }
+          - { name: subtitle, label: 副标题第二行, type: string, required: true }
+          - &background { name: background, label: 背景色（#RRGGBB）, type: string, required: true, pattern: { regex: '^#[0-9a-fA-F]{6}$', message: 请输入六位十六进制颜色 } }
+          - &foreground { name: foreground, label: 文字色（#RRGGBB）, type: string, required: true, pattern: { regex: '^#[0-9a-fA-F]{6}$', message: 请输入六位十六进制颜色 } }
+      - name: sections
+        label: 首页栏目与顺序
+        type: object
+        list: { min: 6, max: 6 }
+        required: true
+        fields:
+          - { name: id, label: 栏目标识, type: string, readonly: true, required: true }
+          - { name: title, label: 栏目标题, type: string, required: true }
+          - { name: subtitle, label: 栏目副标题, type: string }
+          - *background
+          - *foreground
+          - name: rows
+            label: 笔记列表
+            type: object
+            list: true
+            fields:
+              - { name: title, label: 笔记标题, type: string, required: true }
+              - { name: date, label: 日期（年.月）, type: string, required: true }
+              - { name: tags, label: 标签, type: string, list: true }
+          - { name: paragraphs, label: 正文段落, type: text, list: true }
